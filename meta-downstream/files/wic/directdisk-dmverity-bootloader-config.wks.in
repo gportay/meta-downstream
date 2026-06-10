@@ -11,6 +11,6 @@
 
 part /boot --source bootimg-pcbios --sourceparams="loader-bios=syslinux" --ondisk sda --label msdos --active --align 1024 --use-uuid
 
-part --source rawcopy --ondisk sda  --sourceparams="file=${IMGDEPLOYDIR}/${DM_VERITY_IMAGE}-${MACHINE}${IMAGE_NAME_SUFFIX}.${DM_VERITY_IMAGE_TYPE}.verity"
+part --source rawcopy --sourceparams="file=${IMGDEPLOYDIR}/${DM_VERITY_IMAGE}-${MACHINE}${IMAGE_NAME_SUFFIX}.${DM_VERITY_IMAGE_TYPE}.verity"
 
 bootloader --timeout=5 --append=" " --configfile="${SYSLINUX_CFG}"
