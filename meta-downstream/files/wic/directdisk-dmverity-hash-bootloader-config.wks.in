@@ -1,0 +1,18 @@
+# short-description: Create a 'pcbios' direct disk image with custom bootloader config and separate hash dm-verity
+# long-description: Creates a partitioned legacy BIOS disk image that the user
+# can directly dd to boot media. The bootloader configuration source is a
+# generated user file. We need to fetch the partition images from the
+# IMGDEPLOYDIR as the rootfs source plugin will not recreate the exact block
+# device corresponding with the hash tree. We must not alter the label or any
+# other setting on the image.
+# Based on meta-security's systemd-bootdisk-dmverity-hash.wks.in file
+#
+# This .wks only works with the dm-verity-img class and separate hash data. (DM_VERITY_SEPARATE_HASH)
+
+part /boot --source bootimg-pcbios --sourceparams="loader-bios=syslinux" --ondisk sda --label msdos --active --align 1024 --use-uuid
+
+part --source rawcopy --ondisk sda --sourceparams="file=${DM_VERITY_DEPLOY_DIR}/${DM_VERITY_IMAGE}-${MACHINE}${IMAGE_NAME_SUFFIX}.${DM_VERITY_IMAGE_TYPE}.verity"
+part --source rawcopy --ondisk sda --sourceparams="file=${DM_VERITY_DEPLOY_DIR}/${DM_VERITY_IMAGE}-${MACHINE}${IMAGE_NAME_SUFFIX}.${DM_VERITY_IMAGE_TYPE}.vhash"
+
+# add "console=ttyS0,115200" or whatever you need to the --append="..."
+bootloader --timeout=5 --append="root=/dev/dm-0 ro" --configfile="${SYSLINUX_CFG}"
