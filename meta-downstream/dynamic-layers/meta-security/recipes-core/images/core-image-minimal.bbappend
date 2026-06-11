@@ -37,6 +37,9 @@ python do_rootfs_wicenv:prepend() {
         with open(filename, 'r') as f:
             d.appendVar('APPEND', ' %s' % f.read().strip())
 
+    flags = d.getVarFlags("build_syslinux_cfg")
+    if flags and flags.get("func"):
+        bb.build.exec_func("build_syslinux_cfg", d)
     flags = d.getVarFlags("build_efi_cfg")
     if flags and flags.get("func"):
         bb.build.exec_func("build_efi_cfg", d)
