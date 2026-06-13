@@ -13,4 +13,4 @@ part /boot --source bootimg-pcbios --sourceparams="loader-bios=syslinux" --ondis
 
 part --source rawcopy --sourceparams="file=${IMGDEPLOYDIR}/${DM_VERITY_IMAGE}-${MACHINE}${IMAGE_NAME_SUFFIX}.${DM_VERITY_IMAGE_TYPE}.verity"
 
-bootloader --timeout=5 --append=" " --configfile="${SYSLINUX_CFG}"
+bootloader --timeout=5 --configfile="${SYSLINUX_CFG}"

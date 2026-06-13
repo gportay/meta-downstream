@@ -14,5 +14,4 @@ part /boot --source bootimg-pcbios --sourceparams="loader-bios=syslinux" --ondis
 part --source rawcopy --sourceparams="file=${DM_VERITY_DEPLOY_DIR}/${DM_VERITY_IMAGE}-${MACHINE}${IMAGE_NAME_SUFFIX}.${DM_VERITY_IMAGE_TYPE}.verity"
 part --source rawcopy --sourceparams="file=${DM_VERITY_DEPLOY_DIR}/${DM_VERITY_IMAGE}-${MACHINE}${IMAGE_NAME_SUFFIX}.${DM_VERITY_IMAGE_TYPE}.vhash"
 
-# add "console=ttyS0,115200" or whatever you need to the --append="..."
-bootloader --timeout=5 --append="root=/dev/dm-0 ro" --configfile="${SYSLINUX_CFG}"
+bootloader --timeout=5 --configfile="${SYSLINUX_CFG}"
