@@ -1,0 +1,3 @@
+# short-description: Create a disk image with a single root partition
+
+part / --source rootfs --fstype=ext4 --label root --align 4096
