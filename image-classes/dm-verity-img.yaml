@@ -9,4 +9,6 @@ local_conf_header:
     DM_VERITY_IMAGE ?= "core-image-minimal"
     DM_VERITY_IMAGE_TYPE ?= "ext4"
     DM_VERITY_SEPARATE_HASH ?= "0"
+    DM_MOD_CREATE_VERITY_DATA_DEVICE ?= "/dev/sda2"
+    DM_MOD_CREATE_VERITY_HASH_DEVICE ?= "${@bb.utils.contains('DM_VERITY_SEPARATE_HASH', '1', '/dev/sda3', '/dev/sda2', d)}"
     APPEND += "systemd.mask=systemd-networkd-persistent-storage.service"

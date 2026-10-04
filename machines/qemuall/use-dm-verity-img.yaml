@@ -5,5 +5,4 @@ header:
   version: 2
 local_conf_header:
   machine-use-dm-verity-img: |
-    ROOT ?= "root=${@bb.utils.contains('DM_VERITY_SEPARATE_HASH', '1', '/dev/mapper/rootfs', '/dev/sda2', d)}"
     APPEND:append = " console=${KERNEL_CONSOLE}"

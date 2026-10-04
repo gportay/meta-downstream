@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: LGPL-2.1-only
+# SPDX-FileCopyrightText: Copyright 2026 Gaël PORTAY
+
+header:
+  version: 2
+local_conf_header:
+  machine-use-dm-verity-img-and-initramfs-image-qemux86-64: |
+    IMAGE_INSTALL:append = " intel-microcode"
+    INITRD:prepend = "${DEPLOY_DIR_IMAGE}/microcode.cpio "
+    do_rootfs_wicenv[depends] += "intel-microcode:do_deploy"
