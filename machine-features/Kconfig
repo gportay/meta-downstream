@@ -21,6 +21,7 @@ config KAS_INCLUDE_HAS_MACHINE_FEATURES_EFI
 
 config HAS_MACHINE_FEATURES_PCBIOS
 	bool "Enable PCBIOS"
+	depends on IS_MACHINE_AWS_EC2_X86_64 || IS_MACHINE_QEMUX86_64
 	default y
 	help
 	  Support for booting through BIOS.
