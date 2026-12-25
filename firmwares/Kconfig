@@ -1,9 +1,11 @@
-# SPDX-License-Identifier: LGPL-2.1-only AND BSD-2-Clause-Patent
+# SPDX-License-Identifier: LGPL-2.1-only AND BSD-2-Clause-Patent AND CC-BY-4.0
+# SPDX-FileCopyrightText: Copyright © The U-Boot development community
 # SPDX-FileCopyrightText: Copyright (c) 2019, TianoCore and contributors.  All rights reserved.
 # SPDX-FileCopyrightText: Copyright 2024-2026 Gaël PORTAY
 #
-# The help texts are stolen from the TianoCore Wiki.
+# The help texts are stolen from the TianoCore Wiki and the U-Boot Website.
 #
+# https://u-boot-project.org/
 # https://www.tianocore.org/tianocore-wiki.github.io/platforms-packages/platform-ports/ovmf.html
 # https://www.tianocore.org/tianocore-wiki.github.io/reference/external-resources/edk_ii.html
 
@@ -39,5 +41,21 @@ config KAS_INCLUDE_HAS_FIRMWARE_OVMF
 	string
 	depends on HAS_FIRMWARE_OVMF
 	default "firmwares/ovmf.yaml"
+
+config HAS_FIRMWARE_U_BOOT
+	bool "U-Boot"
+	help
+	  Das U-Boot, often shortened to U-Boot, is a free, open-source
+	  and extensible boot loader available for many architectures
+	  (ARM, MIPS, PowerPC, RISC-V, x86, x86_64), whose purpose is
+	  to perform various hardware initialization tasks and boot the
+	  device's operating system kernel.
+
+	  https://u-boot-project.org/
+
+config KAS_INCLUDE_HAS_FIRMWARE_U_BOOT
+	string
+	depends on HAS_FIRMWARE_U_BOOT
+	default "firmwares/u-boot.yaml"
 
 endmenu
