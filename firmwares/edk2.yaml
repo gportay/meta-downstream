@@ -4,6 +4,6 @@
 header:
   version: 2
 local_conf_header:
-  image-depends-edk2-firmware: |
+  firmwares-edk2: |
     EXTRA_IMAGEDEPENDS += "edk2-firmware"
     QB_DEFAULT_BIOS = "QEMU_EFI.fd"

@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: LGPL-2.1-only
 # SPDX-FileCopyrightText: Copyright 2024-2026 Gaël PORTAY
 
-menu "Image Depends"
+menu "Firmwares"
 
-config HAS_IMAGE_DEPEND_EDK2_FIRMWARE
-	bool "Depend EDK II"
+config HAS_FIRMWARE_EDK2
+	bool "EDK II"
 	select HAS_LAYER_META_ARM
 	select HAS_LAYER_META_ARM_META_ARM
 	help
@@ -14,13 +14,13 @@ config HAS_IMAGE_DEPEND_EDK2_FIRMWARE
 
 	  https://github.com/tianocore/tianocore.github.io/wiki/edk-ii
 
-config KAS_INCLUDE_HAS_IMAGE_DEPEND_EDK2_FIRMWARE
+config KAS_INCLUDE_HAS_FIRMWARE_EDK2
 	string
-	depends on HAS_IMAGE_DEPEND_EDK2_FIRMWARE
-	default "image-depends/edk2-firmware.yaml"
+	depends on HAS_FIRMWARE_EDK2
+	default "firmwares/edk2.yaml"
 
-config HAS_IMAGE_DEPEND_OVMF
-	bool "Depend OVMF"
+config HAS_FIRMWARE_OVMF
+	bool "OVMF"
 	help
 	  OVMF is an EDK II based project to enable UEFI support for
 	  Virtual Machines. OVMF contains sample UEFI firmware for QEMU
@@ -28,9 +28,9 @@ config HAS_IMAGE_DEPEND_OVMF
 
 	  https://github.com/tianocore/tianocore.github.io/wiki/OVMF
 
-config KAS_INCLUDE_HAS_IMAGE_DEPEND_OVMF
+config KAS_INCLUDE_HAS_FIRMWARE_OVMF
 	string
-	depends on HAS_IMAGE_DEPEND_OVMF
-	default "image-depends/ovmf.yaml"
+	depends on HAS_FIRMWARE_OVMF
+	default "firmwares/ovmf.yaml"
 
 endmenu

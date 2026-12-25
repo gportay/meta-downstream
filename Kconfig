@@ -70,6 +70,7 @@ endmenu
 menu "Hardware"
 source "machines/Kconfig"
 source "machine-features/Kconfig"
+source "firmwares/Kconfig"
 endmenu
 
 menu "System"
@@ -83,7 +84,6 @@ endmenu
 
 menu "Image"
 source "image-classes/Kconfig"
-source "image-depends/Kconfig"
 source "image-features/Kconfig"
 source "image-fstypes/Kconfig"
 source "image-installs/Kconfig"

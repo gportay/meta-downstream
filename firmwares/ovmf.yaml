@@ -4,6 +4,6 @@
 header:
   version: 2
 local_conf_header:
-  image-depends-ovmf: |
+  firmwares-ovmf: |
     EXTRA_IMAGEDEPENDS += "ovmf"
     QB_DEFAULT_BIOS = "ovmf.qcow2"
