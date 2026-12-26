@@ -7,4 +7,5 @@ local_conf_header:
   machine-use-dm-verity-img-and-initramfs-image-qemux86-64: |
     IMAGE_INSTALL:append = " intel-microcode"
     INITRD:prepend = "${DEPLOY_DIR_IMAGE}/microcode.cpio "
+    IMAGE_EFI_BOOT_FILES:append = " ${S}/initrd/initrd;initrd"
     do_rootfs_wicenv[depends] += "intel-microcode:do_deploy"
