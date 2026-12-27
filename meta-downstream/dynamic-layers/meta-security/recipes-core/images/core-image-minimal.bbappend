@@ -11,7 +11,7 @@ generate_dm_mod_create() {
     DEV=${DM_MOD_CREATE_VERITY_DATA_DEVICE}
     HASH_DEV=${DM_MOD_CREATE_VERITY_HASH_DEVICE}
     NUM_SECTORS=$(expr $(expr $DATA_BLOCKS \* $DATA_BLOCK_SIZE) / 512)
-    HASH_START_BLOCK=$(expr $(expr $DATA_BLOCKS \* $DATA_BLOCK_SIZE) / $HASH_BLOCK_SIZE)
+    HASH_START_BLOCK=$(expr $DATA_SIZE / $HASH_BLOCK_SIZE)
     if [ "$SEPARATE_HASH" = "1" ]; then
         HASH_START_BLOCK=0
     fi
