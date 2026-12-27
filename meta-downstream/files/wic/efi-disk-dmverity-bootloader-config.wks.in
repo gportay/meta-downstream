@@ -15,4 +15,4 @@ part / --source rawcopy --ondisk sda  --sourceparams="file=${IMGDEPLOYDIR}/${DM_
 
 part swap --ondisk sda --size 44 --label swap1 --fstype=swap --use-uuid
 
-bootloader --ptable gpt --timeout=5 --append=" " --configfile="${EFI_CFG}"
+bootloader --ptable gpt --timeout=5 --configfile="${EFI_CFG}"
