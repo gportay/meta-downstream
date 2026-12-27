@@ -92,4 +92,9 @@ python __anonymous() {
     if 'wic' in image_fstypes:
         dep = ' %s:do_image_%s' % (pn, verity_type.replace("-", "_"))
         d.appendVarFlag('do_rootfs_wicenv', 'depends', dep)
+
+        if bb.data.inherits_class('qemuboot', d):
+            deps = d.getVarFlag('do_image', 'deps', False) or []
+            d.setVarFlag('do_image', 'deps', [t for t in deps if t != 'do_write_qemuboot_conf'])
+            bb.build.addtask('do_write_qemuboot_conf', 'do_image_complete', 'do_image_wic', d)
 }
