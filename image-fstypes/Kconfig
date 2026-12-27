@@ -70,7 +70,7 @@ choice
 	                                                             HAS_IMAGE_CLASSES_SYSLINUX
 	default IS_WKS_FILE_EFI_DISK if IS_MACHINE_QEMUARM64
 	default IS_WKS_FILE_GENERICX86 if IS_MACHINE_QEMUX86_64 && \
-	                                  HAS_QEMUALL_USE_UEFI && \
+	                                  IS_QEMUALL_FIRMWARE_UEFI && \
 	                                  !HAS_IMAGE_CLASSES_DM_VERITY_IMG
 	default IS_WKS_FILE_QEMUX86_DIRECTDISK if IS_MACHINE_AWS_EC2_X86_64 && \
 	                                          HAS_AWS_EC2_USE_RUNQEMU
