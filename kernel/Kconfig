@@ -1,12 +1,36 @@
-# SPDX-License-Identifier: LGPL-2.1-only AND CC-BY-SA-2.0-UK
+# SPDX-License-Identifier: LGPL-2.1-only AND CC-BY-SA-2.0-UK AND GPL-2.0-or-later
+# SPDX-FileCopyrightText: © Copyright The U-Boot development community.
 # SPDX-FileCopyrightText: Copyright 2026 Gaël PORTAY
 # SPDX-FileCopyrightText: The OpenEmbedded Contributors
 #
-# The help texts are stolen from openembedded-core layer.
+# The help texts are stolen from the U-Boot Documentation and the
+# openembedded-core layer.
 #
+# https://docs.u-boot.org/en/latest/usage/fit/index.html
 # https://github.com/openembedded/openembedded-core/blob/12b8b7aef5e709293a9ff5090841306d4e469c96/meta/conf/templates/default/local.conf.sample.extended#L313-L331
 
 menu "Kernel"
+
+config HAS_KERNEL_FITIMAGE
+	bool "Use fitImage"
+	depends on HAS_FIRMWARE_U_BOOT
+	help
+	  Boot the kernel from a FIT image.
+
+	  U-Boot uses Flat Image Tree (FIT) as a standard file format
+	  for packaging images that it reads and boots.
+
+	  https://docs.u-boot.org/en/latest/usage/fit/index.html
+
+	  Documentation about FIT is available in the Flattened Image
+	  Tree project.
+
+	  https://fitspec.osfw.foundation/
+
+config KAS_INCLUDE_HAS_KERNEL_FITIMAGE
+	string
+	depends on HAS_KERNEL_FITIMAGE
+	default "kernel/fitimage.yaml"
 
 config HAS_INITRAMFS_IMAGE
 	bool "Use initramfs image"
