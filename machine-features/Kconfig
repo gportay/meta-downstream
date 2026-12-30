@@ -10,7 +10,6 @@ menu "Machine Features"
 
 config HAS_MACHINE_FEATURES_EFI
 	bool "Enable EFI"
-	default y
 	help
 	  Support for booting through EFI.
 
