@@ -1,14 +1,17 @@
-# SPDX-License-Identifier: LGPL-2.1-only AND MIT AND CC-BY-SA-2.0-UK
+# SPDX-License-Identifier: LGPL-2.1-only AND GPL-2.0-only AND MIT AND CC-BY-SA-2.0-UK
+# SPDX-FileCopyrightText: Copyright (c) 2013, Intel Corporation.
 # SPDX-FileCopyrightText: Copyright 2024,2026 Gaël PORTAY
 # SPDX-FileCopyrightText: The OpenEmbedded Contributors
 #
 # The help texts are stolen from the Yocto Project Reference Manual, the Yocto
 # Project Development Tasks Manual and from meta-arm, meta-raspberrypi,
-# meta-security, meta-yocto and openembedded-core layers.
+# meta-security, meta-yocto and openembedded-core layers, and from the help of
+# wic.
 #
 # https://docs.yoctoproject.org/dev/dev-manual/index.html
 # https://docs.yoctoproject.org/dev/dev-manual/wic.html
 # https://docs.yoctoproject.org/ref-manual/variables.html#term-WKS_FILE
+# https://git.yoctoproject.org/wic/commit/?id=de74f18e426fc69f2db213b53f1b4fd88bed29da
 
 menu "Image FileSystem Types"
 
@@ -212,6 +215,27 @@ config KAS_INCLUDE_HAS_IMAGE_FSTYPES_USE_WKS_FILE
 	default "image-fstypes/systemd-bootdisk-dmverity.yaml" if IS_WKS_FILE_SYSTEMD_BOOTDISK_DMVERITY
 	default "image-fstypes/core-image-minimal.yaml" if IS_WKS_FILE_CORE_IMAGE_MINIMAL
 	default "" if IS_WKS_FILE_DEFAULT
+
+config HAS_WKS_FILE_NO_FSTAB_UPDATE
+	bool "Do not update fstab"
+	help
+	  Do not change fstab file. When using this option the final
+	  fstab file will be same that in rootfs and wic doesn't update
+	  file, e.g adding a new mount point. User can control the
+	  fstab file content in base-files recipe.
+
+	  See the Yocto Project Reference Manual.
+
+	  https://docs.yoctoproject.org/dev/dev-manual/wic.html#raw-mode
+
+	  See wic help create.
+
+	  https://git.yoctoproject.org/wic/commit/?id=de74f18e426fc69f2db213b53f1b4fd88bed29da
+
+config KAS_INCLUDE_HAS_WKS_FILE_NO_FSTAB_UPDATE
+	string
+	depends on HAS_WKS_FILE_NO_FSTAB_UPDATE
+	default "image-fstypes/wic-no-fstab-update.yaml"
 
 endif
 
