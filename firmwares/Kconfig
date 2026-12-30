@@ -21,6 +21,7 @@ config KAS_INCLUDE_HAS_FIRMWARE_EDK2
 
 config HAS_FIRMWARE_OVMF
 	bool "OVMF"
+	depends on IS_MACHINE_QEMUX86_64
 	help
 	  OVMF is an EDK II based project to enable UEFI support for
 	  Virtual Machines. OVMF contains sample UEFI firmware for QEMU
