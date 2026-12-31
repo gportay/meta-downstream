@@ -1,5 +1,11 @@
-# SPDX-License-Identifier: LGPL-2.1-only
+# SPDX-License-Identifier: LGPL-2.1-only AND BSD-2-Clause-Patent
+# SPDX-FileCopyrightText: Copyright (c) 2019, TianoCore and contributors.  All rights reserved.
 # SPDX-FileCopyrightText: Copyright 2024-2026 Gaël PORTAY
+#
+# The help texts are stolen from the TianoCore Wiki.
+#
+# https://www.tianocore.org/tianocore-wiki.github.io/platforms-packages/platform-ports/ovmf.html
+# https://www.tianocore.org/tianocore-wiki.github.io/reference/external-resources/edk_ii.html
 
 menu "Firmwares"
 
@@ -12,7 +18,7 @@ config HAS_FIRMWARE_EDK2
 	  development environment for the UEFI and PI specifications.
 	  EDK II is open source, using a BSD+Patent.
 
-	  https://github.com/tianocore/tianocore.github.io/wiki/edk-ii
+	  https://www.tianocore.org/tianocore-wiki.github.io/reference/external-resources/edk_ii.html
 
 config KAS_INCLUDE_HAS_FIRMWARE_EDK2
 	string
@@ -27,7 +33,7 @@ config HAS_FIRMWARE_OVMF
 	  Virtual Machines. OVMF contains sample UEFI firmware for QEMU
 	  and KVM.
 
-	  https://github.com/tianocore/tianocore.github.io/wiki/OVMF
+	  https://www.tianocore.org/tianocore-wiki.github.io/platforms-packages/platform-ports/ovmf.html
 
 config KAS_INCLUDE_HAS_FIRMWARE_OVMF
 	string
