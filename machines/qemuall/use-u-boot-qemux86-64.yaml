@@ -8,6 +8,7 @@ local_conf_header:
     PREFERRED_PROVIDER_virtual/bootloader ?= "u-boot"
     UBOOT_SUFFIX = "rom"
     IMAGE_BOOT_FILES ?= "${KERNEL_IMAGETYPE}"
+    APPEND:append = " console=${KERNEL_CONSOLE}"
     QB_CPU:x86-64 = "-cpu Skylake-Client -machine pc"
     QB_CPU_KVM:x86-64 = "-cpu Skylake-Client -machine pc"
     QB_DRIVE_TYPE = "/dev/vd"
