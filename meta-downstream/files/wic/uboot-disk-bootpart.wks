@@ -1,0 +1,7 @@
+# short-description: Create a U-Boot disk image with a boot partition
+# long-description: Creates a U-Boot partitioned disk image that the user
+# can directly dd to boot media. The boot files are listed in
+# IMAGE_BOOT_FILES, and are located in the first vfat partition.
+
+part /boot --source bootimg_partition --sourceparams="loader=u-boot" --fstype=vfat --label msdos --active --align 1024 --use-uuid
+part / --source rootfs --fstype=ext4 --label platform --align 1024 --use-uuid
