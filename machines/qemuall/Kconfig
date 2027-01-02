@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LGPL-2.1-only AND CC-BY-SA-2.0-UK
-# SPDX-FileCopyrightText: Copyright 2024,2026 Gaël PORTAY
+# SPDX-FileCopyrightText: Copyright 2024,2026-2027 Gaël PORTAY
 # SPDX-FileCopyrightText: The OpenEmbedded Contributors
 #
 # The help texts are stolen from the Yocto Project Development Tasks Manual.
@@ -154,6 +154,7 @@ config IS_QEMUALL_FIRMWARE_PCBIOS
 
 config IS_QEMUALL_FIRMWARE_UEFI
 	bool "Use UEFI"
+	select HAS_IMAGE_FSTYPES_USE_WKS_FILE
 	select HAS_MACHINE_FEATURES_EFI
 	select HAS_IMAGE_CLASSES_GRUB_EFI_CFG if IS_EFI_PROVIDER_GRUB_EFI
 	select HAS_IMAGE_CLASSES_SYSTEMD_BOOT_CFG if IS_EFI_PROVIDER_SYSTEMD_BOOT
