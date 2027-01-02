@@ -130,7 +130,8 @@ config IS_WKS_FILE_EFI_DISK_DMVERITY_BOOTLOADER_CONFIG
 
 config IS_WKS_FILE_EFI_DISK
 	bool "efi-disk.wks.in"
-	depends on HAS_LAYER_META_ARM_META_ARM
+	select HAS_LAYER_THIS
+	select HAS_LAYER_THIS_META_DOWNSTREAM
 	help
 	  Create an EFI disk image
 
