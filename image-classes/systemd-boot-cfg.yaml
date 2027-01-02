@@ -7,5 +7,6 @@ local_conf_header:
   image-classes-systemd-boot-cfg: |
     IMAGE_CLASSES:append = " systemd-boot-cfg"
     LABELS ?= "boot"
+    ROOT ??= ""
     APPEND:append = "${@' ${ROOT}' if bb.data.inherits_class('image', d) else ''}"
     EFI_CFG ?= "${S}/entries/${@''.join(d.getVar('LABELS').split(' ')[0])}.conf"
