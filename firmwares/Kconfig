@@ -10,6 +10,7 @@
 # https://www.tianocore.org/tianocore-wiki.github.io/reference/external-resources/edk_ii.html
 
 menu "Firmwares"
+	depends on HAS_IMAGE_FSTYPES_WIC
 
 config HAS_FIRMWARE_EDK2
 	bool "EDK II"
