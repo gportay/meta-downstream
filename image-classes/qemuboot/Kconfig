@@ -4,7 +4,7 @@
 #
 # The help texts are stolen from openembedded layer.
 #
-# https://github.com/openembedded/openembedded-core/tree/master/meta/classes-recipe/qemuboot.bbclass 
+# https://github.com/openembedded/openembedded-core/tree/master/meta/classes-recipe/qemuboot.bbclass
 
 menu "QEMU Boot"
 	depends on IS_QEMU || HAS_IMAGE_CLASSES_QEMUBOOT
