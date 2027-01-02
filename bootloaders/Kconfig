@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: LGPL-2.1-only AND BSD-2-Clause-Patent AND CC-BY-4.0
+# SPDX-FileCopyrightText: Copyright © The U-Boot development community
+# SPDX-FileCopyrightText: Copyright 2027 Gaël PORTAY
+#
+# The help texts are stolen from the U-Boot Website.
+#
+# https://u-boot-project.org/
+
+menu "Bootloaders"
+
+config HAS_BOOTLOADER_U_BOOT
+	bool "U-Boot"
+	help
+	  Das U-Boot, often shortened to U-Boot, is a free, open-source
+	  and extensible boot loader available for many architectures
+	  (ARM, MIPS, PowerPC, RISC-V, x86, x86_64), whose purpose is
+	  to perform various hardware initialization tasks and boot the
+	  device's operating system kernel.
+
+	  https://u-boot-project.org/
+
+config KAS_INCLUDE_HAS_BOOTLOADER_U_BOOT
+	string
+	depends on HAS_BOOTLOADER_U_BOOT
+	default "bootloaders/u-boot.yaml"
+
+config HAS_BOOTLOADER_U_BOOT_ENVIRONMENT_IS_IN_A_FILESYSTEM
+	depends on HAS_BOOTLOADER_U_BOOT
+	depends on HAS_IMAGE_FSTYPES_WIC
+	depends on !IS_BRANCH_SCARTHGAP
+	bool "U-Boot environment is in a filesystem"
+	help
+	  Environment is in a filesystem.
+
+config KAS_INCLUDE_HAS_BOOTLOADER_U_BOOT_ENVIRONMENT_IS_IN_A_FILESYSTEM
+	string
+	depends on HAS_BOOTLOADER_U_BOOT_ENVIRONMENT_IS_IN_A_FILESYSTEM
+	default "bootloaders/u-boot-environment-is-in-a-filesystem.yaml"
+
+endmenu

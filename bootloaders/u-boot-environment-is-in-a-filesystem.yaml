@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: LGPL-2.1-only
+# SPDX-FileCopyrightText: Copyright 2027 Gaël PORTAY
+
+header:
+  version: 2
+local_conf_header:
+  bootloaders-u-boot-environment-is-in-a-filesystem: |
+    UBOOT_INITIAL_ENV_BINARY = "1"
+    IMAGE_BOOT_FILES:append = " u-boot-initial-env.bin;uboot.env"
+    do_image_wic[depends] += "u-boot:do_deploy"

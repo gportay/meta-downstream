@@ -7,6 +7,7 @@ local_conf_header:
   machine-use-u-boot-qemux86-64: |
     PREFERRED_PROVIDER_virtual/bootloader ?= "u-boot"
     UBOOT_SUFFIX = "rom"
+    UBOOT_INITIAL_ENV_BINARY_SIZE ?= "0x40000"
     IMAGE_BOOT_FILES:append = " ${KERNEL_IMAGETYPE}"
     APPEND:append = " console=${KERNEL_CONSOLE}"
     QB_CPU:x86-64 = "-cpu Skylake-Client -machine pc"

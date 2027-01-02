@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LGPL-2.1-only AND CC-BY-SA-2.0-UK
-# SPDX-FileCopyrightText: Copyright 2024-2026 Gaël PORTAY
+# SPDX-FileCopyrightText: Copyright 2024-2027 Gaël PORTAY
 # SPDX-FileCopyrightText: The OpenEmbedded Contributors
 #
 # The help texts are stolen from the Yocto Project Reference Manual.
@@ -77,6 +77,7 @@ menu "System"
 source "distros/Kconfig"
 source "init-manager/Kconfig"
 source "distro-features/Kconfig"
+source "bootloaders/Kconfig"
 source "kernel/Kconfig"
 source "kernel-features/Kconfig"
 source "efi-provider/Kconfig"

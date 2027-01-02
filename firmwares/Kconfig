@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: LGPL-2.1-only AND BSD-2-Clause-Patent AND CC-BY-4.0
 # SPDX-FileCopyrightText: Copyright © The U-Boot development community
 # SPDX-FileCopyrightText: Copyright (c) 2019, TianoCore and contributors.  All rights reserved.
-# SPDX-FileCopyrightText: Copyright 2024-2026 Gaël PORTAY
+# SPDX-FileCopyrightText: Copyright 2024-2027 Gaël PORTAY
 #
 # The help texts are stolen from the TianoCore Wiki and the U-Boot Website.
 #
@@ -45,6 +45,7 @@ config KAS_INCLUDE_HAS_FIRMWARE_OVMF
 
 config HAS_FIRMWARE_U_BOOT
 	bool "U-Boot"
+	select HAS_BOOTLOADER_U_BOOT
 	help
 	  Das U-Boot, often shortened to U-Boot, is a free, open-source
 	  and extensible boot loader available for many architectures
