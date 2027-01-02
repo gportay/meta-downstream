@@ -139,6 +139,8 @@ config IS_WKS_FILE_EFI_DISK
 
 config IS_WKS_FILE_GENERICX86
 	bool "genericx86.wks.in"
+	depends on HAS_LAYER_META_YOCTO_META_YOCTO_BSP || \
+	           HAS_LAYER_POKY_META_YOCTO_BSP
 	help
 	  Create an EFI disk image for genericx86*
 
