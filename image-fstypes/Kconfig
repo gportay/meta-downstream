@@ -71,7 +71,8 @@ choice
 	                                                            HAS_IMAGE_CLASSES_SYSTEMD_BOOT_CFG)
 	default IS_WKS_FILE_DIRECTDISK_DMVERITY_BOOTLOADER_CONFIG if HAS_IMAGE_CLASSES_DM_VERITY_IMG && \
 	                                                             HAS_IMAGE_CLASSES_SYSLINUX
-	default IS_WKS_FILE_EFI_DISK if IS_MACHINE_QEMUARM64
+	default IS_WKS_FILE_EFI_DISK if IS_MACHINE_QEMUARM64 || \
+	                                IS_QEMUALL_FIRMWARE_U_BOOT_UEFI
 	default IS_WKS_FILE_GENERICX86 if IS_MACHINE_QEMUX86_64 && \
 	                                  IS_QEMUALL_FIRMWARE_UEFI && \
 	                                  !HAS_IMAGE_CLASSES_DM_VERITY_IMG

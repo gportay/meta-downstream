@@ -1,9 +1,13 @@
-# SPDX-License-Identifier: LGPL-2.1-only AND CC-BY-SA-2.0-UK
+# SPDX-License-Identifier: LGPL-2.1-only AND CC-BY-SA-2.0-UK AND GPL-2.0-or-later
+# SPDX-FileCopyrightText: © Copyright The U-Boot development community.
 # SPDX-FileCopyrightText: Copyright 2024,2026-2027 Gaël PORTAY
 # SPDX-FileCopyrightText: The OpenEmbedded Contributors
 #
-# The help texts are stolen from the Yocto Project Development Tasks Manual.
+# The help texts are stolen from the U-Boot Documentation and the Yocto Project
+# Development Tasks Manual.
 #
+# https://docs.u-boot-project.org/en/stable/develop/bootstd/extlinux.html
+# https://docs.u-boot-project.org/en/stable/develop/uefi/
 # https://docs.yoctoproject.org/dev/dev-manual/index.html
 # https://docs.yoctoproject.org/dev/dev-manual/wic.html
 
@@ -92,7 +96,8 @@ config KAS_INCLUDE_HAS_QEMUALL_USE_DM_VERITY_IMG_AND_QEMUARM64
 
 config HAS_QEMUALL_USE_U_BOOT_AND_QEMUX86_64
 	bool
-	depends on IS_QEMUALL_FIRMWARE_U_BOOT
+	depends on IS_QEMUALL_FIRMWARE_U_BOOT_EXTLINUX || \
+	           IS_QEMUALL_FIRMWARE_U_BOOT_UEFI
 	depends on IS_MACHINE_QEMUX86_64
 	select HAS_IMAGE_FSTYPES_USE_WKS_FILE
 	default y
@@ -148,11 +153,31 @@ config IS_QEMUALL_FIRMWARE_UEFI
 	select HAS_IMAGE_CLASSES_GRUB_EFI_CFG if IS_EFI_PROVIDER_GRUB_EFI
 	select HAS_IMAGE_CLASSES_SYSTEMD_BOOT_CFG if IS_EFI_PROVIDER_SYSTEMD_BOOT
 
-config IS_QEMUALL_FIRMWARE_U_BOOT
-	bool "Use U-Boot"
+config IS_QEMUALL_FIRMWARE_U_BOOT_EXTLINUX
+	bool "Use U-Boot (EXTLINUX)"
 	depends on !HAS_INITRAMFS_IMAGE
 	depends on IS_MACHINE_QEMUX86_64
 	select HAS_FIRMWARE_U_BOOT
+	help
+	  Extlinux (sometimes called syslinux) allows U-Boot to provide
+	  a menu of available operating systems from which the user can
+	  choose.
+
+	  https://docs.u-boot-project.org/en/stable/develop/bootstd/extlinux.html
+
+config IS_QEMUALL_FIRMWARE_U_BOOT_UEFI
+	bool "Use U-Boot (UEFI)"
+	depends on IS_MACHINE_QEMUX86_64
+	select HAS_FIRMWARE_U_BOOT
+	select HAS_IMAGE_CLASSES_GRUB_EFI_CFG if IS_EFI_PROVIDER_GRUB_EFI
+	select HAS_IMAGE_CLASSES_SYSTEMD_BOOT_CFG if IS_EFI_PROVIDER_SYSTEMD_BOOT
+	select HAS_MACHINE_FEATURES_EFI
+	help
+	  U-Boot provides an implementation of the UEFI API allowing to
+	  run UEFI compliant software like Linux, GRUB, and iPXE.
+	  Furthermore U-Boot itself can be run an UEFI payload.
+
+	  https://docs.u-boot-project.org/en/stable/develop/uefi/
 
 endchoice
 
