@@ -83,6 +83,7 @@ choice
 	                                                    HAS_IMAGE_CLASSES_DM_VERITY_IMG
 	default IS_WKS_FILE_SYSTEMD_BOOTDISK_DMVERITY if IS_MACHINE_QEMUX86_64 && \
 	                                                 HAS_IMAGE_CLASSES_DM_VERITY_IMG
+	default IS_WKS_FILE_DISK_BOOTPART if IS_QEMUALL_FIRMWARE_U_BOOT_SCRIPT
 	default IS_WKS_FILE_UBOOT_DISK_BOOTPART if HAS_FIRMWARE_U_BOOT
 	default IS_WKS_FILE_DEFAULT
 

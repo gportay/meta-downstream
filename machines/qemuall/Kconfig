@@ -7,6 +7,7 @@
 # Development Tasks Manual.
 #
 # https://docs.u-boot-project.org/en/stable/develop/bootstd/extlinux.html
+# https://docs.u-boot-project.org/en/stable/develop/bootstd/script.html
 # https://docs.u-boot-project.org/en/stable/develop/uefi/
 # https://docs.yoctoproject.org/dev/dev-manual/index.html
 # https://docs.yoctoproject.org/dev/dev-manual/wic.html
@@ -97,6 +98,7 @@ config KAS_INCLUDE_HAS_QEMUALL_USE_DM_VERITY_IMG_AND_QEMUARM64
 config HAS_QEMUALL_USE_U_BOOT_AND_QEMUX86_64
 	bool
 	depends on IS_QEMUALL_FIRMWARE_U_BOOT_EXTLINUX || \
+	           IS_QEMUALL_FIRMWARE_U_BOOT_SCRIPT || \
 	           IS_QEMUALL_FIRMWARE_U_BOOT_UEFI
 	depends on IS_MACHINE_QEMUX86_64
 	select HAS_IMAGE_FSTYPES_USE_WKS_FILE
@@ -165,6 +167,18 @@ config IS_QEMUALL_FIRMWARE_U_BOOT_EXTLINUX
 
 	  https://docs.u-boot-project.org/en/stable/develop/bootstd/extlinux.html
 
+config IS_QEMUALL_FIRMWARE_U_BOOT_SCRIPT
+	bool "Use U-Boot (SCRIPT)"
+	depends on !HAS_INITRAMFS_IMAGE
+	depends on IS_MACHINE_QEMUX86_64
+	select HAS_FIRMWARE_U_BOOT
+	select HAS_LAYER_THIS_META_DOWNSTREAM
+	help
+	  This bootmeth provides a way to locate and run a script on a
+	  block or network device. It can also support SPI flash.
+
+	  https://docs.u-boot-project.org/en/stable/develop/bootstd/script.html
+
 config IS_QEMUALL_FIRMWARE_U_BOOT_UEFI
 	bool "Use U-Boot (UEFI)"
 	depends on IS_MACHINE_QEMUX86_64
@@ -180,5 +194,15 @@ config IS_QEMUALL_FIRMWARE_U_BOOT_UEFI
 	  https://docs.u-boot-project.org/en/stable/develop/uefi/
 
 endchoice
+
+config HAS_QEMUALL_USE_U_BOOT_SCRIPT
+	bool
+	depends on IS_QEMUALL_FIRMWARE_U_BOOT_SCRIPT
+	default y
+
+config KAS_INCLUDE_HAS_QEMUALL_USE_U_BOOT_SCRIPT
+	string
+	depends on HAS_QEMUALL_USE_U_BOOT_SCRIPT
+	default "machines/qemuall/use-u-boot-script.yaml"
 
 endmenu
