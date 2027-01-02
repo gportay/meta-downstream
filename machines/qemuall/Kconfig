@@ -102,17 +102,6 @@ config KAS_INCLUDE_HAS_QEMUALL_USE_U_BOOT_AND_QEMUX86_64
 	depends on HAS_QEMUALL_USE_U_BOOT_AND_QEMUX86_64
 	default "machines/qemuall/use-u-boot-qemux86-64.yaml"
 
-config HAS_QEMUALL_USE_U_BOOT_FITIMAGE_AND_QEMUX86_64
-	bool
-	depends on HAS_KERNEL_FITIMAGE
-	depends on HAS_QEMUALL_USE_U_BOOT_AND_QEMUX86_64
-	default y
-
-config KAS_INCLUDE_HAS_QEMUALL_USE_U_BOOT_FITIMAGE_AND_QEMUX86_64
-	string
-	depends on HAS_QEMUALL_USE_U_BOOT_FITIMAGE_AND_QEMUX86_64
-	default "machines/qemuall/use-u-boot-fitimage-qemux86-64.yaml"
-
 config HAS_QEMUALL_USE_UEFI_AND_QEMUARM64
 	bool
 	default y if IS_MACHINE_QEMUARM64

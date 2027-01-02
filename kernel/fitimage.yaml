@@ -1,8 +1,11 @@
 # SPDX-License-Identifier: LGPL-2.1-only
-# SPDX-FileCopyrightText: Copyright 2026 Gaël PORTAY
+# SPDX-FileCopyrightText: Copyright 2026-2027 Gaël PORTAY
 
 header:
   version: 2
 local_conf_header:
   kernel-fitimage: |
     KERNEL_CLASSES:append = " kernel-fit-extra-artifacts"
+    IMAGE_BOOT_FILES:remove = "${KERNEL_IMAGETYPE}"
+    IMAGE_BOOT_FILES:append = " fitImage"
+    do_image_wic[depends] += "linux-yocto-fitimage:do_deploy"
