@@ -1,0 +1,40 @@
+From 54283ecaaea7db7bc954c55451cf5aa58e58f1dc Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ga=C3=ABl=20PORTAY?= <gael.portay+rtone@gmail.com>
+Date: Sat, 2 Jan 2027 01:36:05 +0100
+Subject: [PATCH] bootimg_partition: add bzImage to the supported kernel types
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+The plugin looks for a known kernel type among the boot files to
+generate the extlinux configuration.
+
+bzImage is missing from that list, so the kernel is not detected if it
+is installed under that name; wic ends with:
+
+	wic.WicError: No kernel file found
+
+This adds bzImage to the list of supported kernel types.
+
+Upstream-Status: Submitted [https://patchwork.yoctoproject.org/project/yocto/patch/20270102082122.861735-1-gael.portay+rtone@gmail.com/]
+Signed-off-by: Gaël PORTAY <gael.portay+rtone@gmail.com>
+---
+ src/wic/plugins/source/bootimg_partition.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/wic/plugins/source/bootimg_partition.py b/src/wic/plugins/source/bootimg_partition.py
+index 2e89b6c..ee8ce8f 100644
+--- a/src/wic/plugins/source/bootimg_partition.py
++++ b/src/wic/plugins/source/bootimg_partition.py
+@@ -85,7 +85,7 @@ class BootimgPartitionPlugin(SourcePlugin):
+ 
+         if not custom_cfg:
+             # The kernel types supported by the sysboot of u-boot
+-            kernel_types = ["zImage", "Image", "fitImage", "uImage", "vmlinux"]
++            kernel_types = ["bzImage", "zImage", "Image", "fitImage", "uImage", "vmlinux"]
+             has_dtb = False
+             fdt_dir = '/'
+             kernel_name = None
+-- 
+2.43.0
+
