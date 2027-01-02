@@ -209,6 +209,18 @@ config IS_WKS_FILE_UBOOT_DISK_BOOTPART
 	  IMAGE_BOOT_FILES, and are located in the first vfat
 	  partition.
 
+config IS_WKS_FILE_DISK_BOOTPART
+	bool "disk-bootpart.wks"
+	select HAS_LAYER_THIS
+	select HAS_LAYER_THIS_META_DOWNSTREAM
+	help
+	  Create a disk image with a boot partition
+
+	  Creates a partitioned disk image that the user can directly
+	  dd to boot media. The boot files are listed in
+	  IMAGE_BOOT_FILES, and are located in the first vfat
+	  partition.
+
 config IS_WKS_FILE_CORE_IMAGE_MINIMAL
 	bool "core-image-minimal.wks"
 	select HAS_LAYER_THIS
@@ -232,6 +244,7 @@ config KAS_INCLUDE_HAS_IMAGE_FSTYPES_USE_WKS_FILE
 	default "image-fstypes/sdimage-raspberrypi-dmverity.yaml" if IS_WKS_FILE_SDIMAGE_RASPBERRYPI_DMVERITY
 	default "image-fstypes/systemd-bootdisk-dmverity.yaml" if IS_WKS_FILE_SYSTEMD_BOOTDISK_DMVERITY
 	default "image-fstypes/uboot-disk-bootpart.yaml" if IS_WKS_FILE_UBOOT_DISK_BOOTPART
+	default "image-fstypes/disk-bootpart.yaml" if IS_WKS_FILE_DISK_BOOTPART
 	default "image-fstypes/core-image-minimal.yaml" if IS_WKS_FILE_CORE_IMAGE_MINIMAL
 	default "" if IS_WKS_FILE_DEFAULT
 
